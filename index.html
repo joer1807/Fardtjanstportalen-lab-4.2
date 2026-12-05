@@ -1,11 +1,256 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Färdtjänstportalen</title>
+
+  <!-- Google Fonts: Inter för maximal läsbarhet på skärm -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="java.js" defer></script>
 </head>
 <body>
-    
+
+  <!-- Hoppa-länk för tangentbord och skärmläsare -->
+  <a href="#main-content" class="skip-link">Hoppa direkt till huvudinnehållet</a>
+
+  <!-- Sidhuvud -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="index.html" class="logo">Färdtjänstportalen</a>
+        <span class="tagline">Kollektivtrafik för dig som har svårt att förflytta dig utan hjälp.</span>
+      </div>
+
+      <nav aria-label="Huvudmeny" class="main-nav">
+        <ul>
+          <li><a href="#regler">Regler och villkor</a></li>
+          <li><a href="#ansokan">Ansök om tillstånd</a></li>
+          <li><a href="#boka">Boka eller ändra resa</a></li>
+          <li><a href="#kontakt">Kundservice</a></li>
+        </ul>
+      </nav>
+
+      <!-- Knapp för lättläst läge -->
+      <button type="button" id="easy-read-btn" class="btn-easy-read" aria-pressed="false">
+        Lättläst läge: Av
+      </button>
+    </div>
+  </header>
+
+  <!-- Huvudinnehåll -->
+  <main id="main-content" tabindex="-1">
+
+    <!-- Introduktion, snabbval och herobild -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1 id="hero-heading">Res tryggt och självständigt med färdtjänst</h1>
+          <p class="lead">
+            Färdtjänst är till för dig som har en varaktig funktionsnedsättning och stora svårigheter att resa med vanlig buss eller tåg. Här kan du läsa om reglerna, ansöka om tillstånd eller hantera dina resor.
+          </p>
+
+          <div class="cta-group">
+            <a href="#boka" class="btn btn-primary">Boka eller ändra resa (BankID)</a>
+            <a href="#ansokan" class="btn btn-secondary">Ansök om färdtjänst</a>
+          </div>
+        </div>
+
+
+      </div>
+    </section>
+
+    <div class="container content-grid">
+      <div class="main-column">
+
+        <!-- Sektion 1: Vad färdtjänst är och regler -->
+        <section id="regler" aria-labelledby="heading-regler" class="card-section">
+          <h2 id="heading-regler">Vad är färdtjänst och vilka regler gäller?</h2>
+          <p>
+            Färdtjänst är en särskilt anordnad kollektivtrafik som körs med personbil eller specialfordon, till exempel rullstolstaxi. Verksamheten styrs av <strong>lagen om färdtjänst (1997:736)</strong>.
+          </p>
+
+          <h3>Grundkrav för att beviljas färdtjänst</h3>
+          <ul class="check-list">
+            <li><strong>Folkbokföring:</strong> Du måste vara folkbokförd i den kommun där du ansöker.</li>
+            <li><strong>Varaktighet:</strong> Funktionsnedsättningen måste bedömas bestå i minst <strong>tre månader</strong>.</li>
+            <li><strong>Väsentliga svårigheter:</strong> Du ska ha stora svårigheter att förflytta dig på egen hand eller resa med allmän kollektivtrafik.</li>
+          </ul>
+
+          <aside class="callout-box" aria-label="Viktigt att veta om andra resor">
+            <h3>Skillnad mot sjukresor och riksfärdtjänst</h3>
+            <p>
+              Färdtjänst gäller inte för resor till läkare, tandvård eller behandling (då gäller <strong>sjukresor</strong>). Ska du resa längre sträckor utanför kommunen ansöker du i stället om <strong>riksfärdtjänst</strong>.
+            </p>
+          </aside>
+        </section>
+
+        <!-- Sektion 2: Ansökan -->
+        <section id="ansokan" aria-labelledby="heading-ansokan" class="card-section">
+          <h2 id="heading-ansokan">Så ansöker du om färdtjänst</h2>
+          <p>
+            Du kan ansöka digitalt med e-legitimation eller via blankett. För att vi ska kunna handlägga ditt ärende behöver du förbereda följande:
+          </p>
+          <ol class="step-list">
+            <li><strong>Läkarutlåtande:</strong> Ett medicinskt underlag som beskriver dina svårigheter att förflytta dig.</li>
+            <li><strong>Behov under resan:</strong> Ange om du använder hjälpmedel (t.ex. rollator, rullstol eller ledarhund) eller behöver <strong>ledsagare</strong>.</li>
+            <li><strong>Skicka in ansökan:</strong> Logga in med BankID, fyll i uppgifterna och bifoga ditt intyg.</li>
+          </ol>
+          <p>
+            <a href="#boka" class="btn btn-secondary">Starta digital ansökan</a>
+          </p>
+        </section>
+
+        <!-- Sektion 3: Boka eller ändra resa -->
+        <section id="boka" aria-labelledby="heading-boka" class="card-section">
+          <h2 id="heading-boka">Mina resor – Boka eller ändra</h2>
+          <p>Välj om du vill boka en ny resa eller hantera dina redan bokade resor.</p>
+
+          <!-- Flikknappar med ARIA-attribut för skärmläsare -->
+          <div class="view-tabs" role="tablist" aria-label="Hantera resor">
+            <button type="button" role="tab" id="tab-book" class="tab-btn active" aria-selected="true" aria-controls="view-book">
+              Boka ny resa
+            </button>
+            <button type="button" role="tab" id="tab-manage" class="tab-btn" aria-selected="false" aria-controls="view-manage">
+              Mina bokade resor (0)
+            </button>
+          </div>
+
+          <!-- VY 1: Boka ny resa (visas som standard) -->
+          <div id="view-book" role="tabpanel" aria-labelledby="tab-book" class="tab-panel">
+            <form id="booking-form" class="booking-form" novalidate>
+              <div class="form-group">
+                <label for="from-address">Upphämtningsadress *</label>
+                <input type="text" id="from-address" name="from-address" required placeholder="Exempel: Storgatan 12">
+              </div>
+
+              <div class="form-group">
+                <label for="to-address">Destinationsadress *</label>
+                <input type="text" id="to-address" name="to-address" required placeholder="Exempel: Stadsbiblioteket">
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="travel-date">Datum *</label>
+                  <input type="date" id="travel-date" name="travel-date" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="travel-time">Önskad avresetid *</label>
+                  <input type="time" id="travel-time" name="travel-time" required>
+                </div>
+              </div>
+
+              <fieldset class="form-fieldset">
+                <legend>Hjälpmedel och sällskap under resan</legend>
+                <div class="checkbox-item">
+                  <input type="checkbox" id="aid-rollator" name="aids" value="Rollator">
+                  <label for="aid-rollator">Jag tar med rollator</label>
+                </div>
+                <div class="checkbox-item">
+                  <input type="checkbox" id="aid-wheelchair" name="aids" value="Rullstol">
+                  <label for="aid-wheelchair">Jag reser i rullstol (kräver specialfordon)</label>
+                </div>
+                <div class="checkbox-item">
+                  <input type="checkbox" id="companion" name="aids" value="Medresenär">
+                  <label for="companion">Jag tar med en medresenär (+45 kr)</label>
+                </div>
+              </fieldset>
+
+              <!-- Val för återkommande resa (öppnar panelen nedan vid klick) -->
+              <div class="checkbox-item">
+                <input type="checkbox" id="recurring-trip" name="recurring" aria-expanded="false" aria-controls="recurring-options">
+                <label for="recurring-trip"><strong>Gör detta till en återkommande resa (varje vecka)</strong></label>
+              </div>
+
+              <fieldset id="recurring-options" class="form-fieldset" hidden>
+                <legend>Välj veckodagar och slutdatum</legend>
+                <div class="weekday-group">
+                  <label class="weekday-item"><input type="checkbox" name="weekdays" value="Måndag"> Mån</label>
+                  <label class="weekday-item"><input type="checkbox" name="weekdays" value="Tisdag"> Tis</label>
+                  <label class="weekday-item"><input type="checkbox" name="weekdays" value="Onsdag"> Ons</label>
+                  <label class="weekday-item"><input type="checkbox" name="weekdays" value="Torsdag"> Tor</label>
+                  <label class="weekday-item"><input type="checkbox" name="weekdays" value="Fredag"> Fre</label>
+                  <label class="weekday-item"><input type="checkbox" name="weekdays" value="Lördag"> Lör</label>
+                  <label class="weekday-item"><input type="checkbox" name="weekdays" value="Söndag"> Sön</label>
+                </div>
+
+                <div class="form-group">
+                  <label for="end-date">Gäller till och med datum *</label>
+                  <input type="date" id="end-date" name="end-date">
+                </div>
+              </fieldset>
+
+              <button type="submit" class="btn btn-primary">Bekräfta bokning</button>
+            </form>
+
+            <!-- Bekräftelsebox (dold tills formuläret skickas) -->
+            <div id="booking-feedback" class="feedback-box" role="status" aria-live="polite" hidden></div>
+          </div>
+
+          <!-- VY 2: Mina bokade resor (tom från start, fylls på vid bokning) -->
+          <div id="view-manage" role="tabpanel" aria-labelledby="tab-manage" class="tab-panel" hidden>
+            <h3>Kommande resor</h3>
+            <p id="no-trips-msg">Du har inga bokade resor just nu. Gå till fliken "Boka ny resa" för att boka.</p>
+            <div id="trips-list"></div>
+            <div id="manage-feedback" class="feedback-box" role="status" aria-live="polite" hidden></div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Sidospalt: Snabbhjälp, priser och kundservice -->
+      <aside class="sidebar-column" aria-label="Priser och kundservice">
+
+        <section class="sidebar-card" aria-labelledby="heading-prices">
+          <h2 id="heading-prices">Vad kostar en resa?</h2>
+          <p>Du betalar en subventionerad egenavgift för varje enkelresa:</p>
+          <ul class="price-list">
+            <li><strong>Inom tätort:</strong> 45 kr</li>
+            <li><strong>Utanför tätort:</strong> 75 kr</li>
+            <li><strong>Ledsagare (beviljad):</strong> 0 kr</li>
+            <li><strong>Medresenär:</strong> 45 kr</li>
+          </ul>
+        </section>
+
+        <section id="kontakt" class="sidebar-card" aria-labelledby="heading-contact">
+          <h2 id="heading-contact">Kundservice och telefonbokning</h2>
+          <p>Vill du hellre boka eller ändra en resa via telefon? Vi hjälper dig gärna.</p>
+          <p class="contact-highlight">
+            <strong>Beställningscentral (dygnet runt):</strong><br>
+            <a href="tel:020123456">020-12 34 56</a>
+          </p>
+          <p>
+            <strong>Handläggare &amp; ansökan (vardagar 08–16):</strong><br>
+            <a href="tel:010987654">010-98 76 54</a><br>
+            E-post: <a href="mailto:fardtjanst@kommun.se">fardtjanst@kommun.se</a>
+          </p>
+        </section>
+
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-heading">Färdtjänstportalen</p>
+        <p>En tillgänglig e-tjänst utformad enligt WCAG 2.1 nivå AA och lagen om digital offentlig service.</p>
+      </div>
+      <div>
+        <h2 class="footer-heading">Viktiga länkar</h2>
+        <ul class="footer-links">
+          <li><a href="#regler">Lagen om färdtjänst</a></li>
+          <li><a href="#kontakt">Överklaga beslut eller lämna synpunkter</a></li>
+          <li><a href="tillganglighet.html">Tillgänglighetsredogörelse</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>
