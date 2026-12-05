@@ -71,9 +71,55 @@
     </section>
 
     <!--skapar en grid för reglerna-->
+<section id="regler" aria-labelledby="heading-regler" class="card-section">
+          <h2 id="heading-regler">Vad är färdtjänst och vilka regler gäller?</h2>
+          <p>
+            Färdtjänst är en särskilt anordnad kollektivtrafik som körs med personbil eller specialfordon, till exempel rullstolstaxi. Verksamheten styrs av <strong>lagen om färdtjänst (1997:736)</strong>.
+          </p>
 
-    
-</main>"
+          <h3>Grundkrav för att beviljas färdtjänst</h3>
+          <ul class="check-list">
+            <li><strong>Folkbokföring:</strong> Du måste vara folkbokförd i den kommun där du ansöker.</li>
+            <li><strong>Varaktighet:</strong> Funktionsnedsättningen måste bedömas bestå i minst <strong>tre månader</strong>.</li>
+            <li><strong>Väsentliga svårigheter:</strong> Du ska ha stora svårigheter att förflytta dig på egen hand eller resa med allmän kollektivtrafik.</li>
+          </ul>
+
+          <aside class="callout-box" aria-label="Viktigt att veta om andra resor">
+            <h3>Skillnad mot sjukresor och riksfärdtjänst</h3>
+            <p>
+              Färdtjänst gäller inte för resor till läkare, tandvård eller behandling (då gäller <strong>sjukresor</strong>). Ska du resa längre sträckor utanför kommunen ansöker du i stället om <strong>riksfärdtjänst</strong>.
+            </p>
+          </aside>
+        </section>
+
+        <!--nästa grid för boka eller ändra resan-->
+<section id="boka" aria-labelledby="heading-boka" class="card-section">
+          <h2 id="heading-boka">Mina resor – Boka eller ändra</h2>
+          <p>Välj om du vill boka en ny resa eller hantera dina redan bokade resor.</p>
+
+
+          <!--flikknapparna, plus arian-->
+<div class="view-tabs" role="tablist" aria-label="Hantera resor">
+            <button type="button" role="tab" id="tab-book" class="tab-btn active" aria-selected="true" aria-controls="view-book">
+              Boka ny resa
+            </button>
+            <button type="button" role="tab" id="tab-manage" class="tab-btn" aria-selected="false" aria-controls="view-manage">
+              Mina bokade resor (0)
+            </button>
+          </div>
+
+      <!-- VY 1: Boka ny resa (visas som standard) -->
+          <div id="view-book" role="tabpanel" aria-labelledby="tab-book" class="tab-panel">
+            <form id="booking-form" class="booking-form" novalidate>
+              <div class="form-group">
+                <label for="from-address">Upphämtningsadress *</label>
+                <input type="text" id="from-address" name="from-address" required placeholder="Exempel: Storgatan 12">
+              </div>
+              
+              
+
+
+</main>
 
 <body>
 
