@@ -116,7 +116,68 @@
                 <input type="text" id="from-address" name="from-address" required placeholder="Exempel: Storgatan 12">
               </div>
               
+          <div class="form-group">
+                <label for="to-address">Destinationsadress *</label>
+                <input type="text" id="to-address" name="to-address" required placeholder="Exempel: Stadsbiblioteket">
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="travel-date">Datum *</label>
+                  <input type="date" id="travel-date" name="travel-date" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="travel-time">Önskad avresetid *</label>
+                  <input type="time" id="travel-time" name="travel-time" required>
+                </div>
+              </div>    
               
+              <!--alla fält att fylla i vid bokning resa-->
+ <fieldset class="form-fieldset">
+                <legend>Hjälpmedel och sällskap under resan</legend>
+                <div class="checkbox-item">
+                  <input type="checkbox" id="aid-rollator" name="aids" value="Rollator">
+                  <label for="aid-rollator">Jag tar med rollator</label>
+                </div>
+                <div class="checkbox-item">
+                  <input type="checkbox" id="aid-wheelchair" name="aids" value="Rullstol">
+                  <label for="aid-wheelchair">Jag reser i rullstol (kräver specialfordon)</label>
+                </div>
+                <div class="checkbox-item">
+                  <input type="checkbox" id="companion" name="aids" value="Medresenär">
+                  <label for="companion">Jag tar med en medresenär (+45 kr)</label>
+                </div>
+              </fieldset>
+
+              <!--valet om man vill ha återkommande resa-->
+
+               <div class="checkbox-item">
+                <input type="checkbox" id="recurring-trip" name="recurring" aria-expanded="false" aria-controls="recurring-options">
+                <label for="recurring-trip"><strong>Gör detta till en återkommande resa (varje vecka)</strong></label>
+              </div>
+
+              <fieldset id="recurring-options" class="form-fieldset" hidden>
+                <legend>Välj veckodagar och slutdatum</legend>
+                <div class="weekday-group">
+                  <label class="weekday-item"><input type="checkbox" name="weekdays" value="Måndag"> Mån</label>
+                  <label class="weekday-item"><input type="checkbox" name="weekdays" value="Tisdag"> Tis</label>
+                  <label class="weekday-item"><input type="checkbox" name="weekdays" value="Onsdag"> Ons</label>
+                  <label class="weekday-item"><input type="checkbox" name="weekdays" value="Torsdag"> Tor</label>
+                  <label class="weekday-item"><input type="checkbox" name="weekdays" value="Fredag"> Fre</label>
+                  <label class="weekday-item"><input type="checkbox" name="weekdays" value="Lördag"> Lör</label>
+                  <label class="weekday-item"><input type="checkbox" name="weekdays" value="Söndag"> Sön</label>
+                </div>
+<div class="form-group">
+                  <label for="end-date">Gäller till och med datum *</label>
+                  <input type="date" id="end-date" name="end-date">
+                </div>
+              </fieldset>
+
+              <!--knappen för att boka-->
+<button type="submit" class="btn btn-primary">Bekräfta bokning</button>
+            </form>
+
 
 
 </main>
