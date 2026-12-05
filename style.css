@@ -1,0 +1,505 @@
+/* 1. GRUNDINSTÄLLNINGAR (Mobile First) */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%; /* 1rem = 16px */
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #1c1917;            /* Varm nästan svart text  */
+  background-color: #f7f5f0; /* Varm sand/benvit bakgrund */
+}
+
+p,
+li {
+  max-width: 65ch; /* Lämplig radlängd enligt WCAG */
+}
+
+/* 2. TILLGÄNGLIGHET: SKIP-LINK & FOKUSRAMAR */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  background-color: #003d7a;
+  color: #ffffff;
+  padding: 0.75rem 1rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 3px solid #d97706;
+  outline-offset: 2px;
+}
+
+/* 3. CONTAINER & SIDHUVUD */
+.container {
+  max-width: 86rem; /* 1 rem 16px~1376px */
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.site-header {
+  background-color: #003d7a;
+  color: #ffffff;
+  padding: 1.25rem 0;
+}
+
+.header-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.tagline {
+  display: block;
+  font-size: 0.95rem;
+  color: #e0f2fe;
+}
+
+.main-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.main-nav a {
+  color: #ffffff;
+  font-weight: 600;
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn-easy-read {
+  background-color: #ffffff;
+  color: #00264d;
+  border: none;
+  border-radius: 0.375rem;
+  padding: 0.625rem 1rem;
+  min-height: 2.75rem;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.btn-easy-read[aria-pressed="true"] {
+  background-color: #fef08a;
+  color: #111827;
+}
+
+
+
+
+/* 4. HERO & KNAPPAR */
+.hero {
+  background-color: #ffffff;
+  border-bottom: 2px solid #d1d5db;
+  padding: 2rem 0;
+}
+
+h1 {
+  font-size: 1.875rem;
+  color: #00264d;
+  margin: 0 0 1rem 0;
+}
+
+h2 {
+  font-size: 1.4rem;
+  color: #00264d;
+  margin: 0 0 1rem 0;
+  border-bottom: 2px solid #e6f0fa;
+  padding-bottom: 0.4rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin: 1.25rem 0 0.5rem 0;
+}
+
+.lead {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 0.375rem;
+  border: 2px solid #003d7a;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: #003d7a;
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: #003d7a;
+}
+
+.btn-danger {
+  background-color: #991b1b;
+  color: #ffffff;
+  border-color: #991b1b;
+}
+
+/* 5. KORT, LISTOR & INFOBOX */
+.content-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem 0 3rem 0;
+}
+
+.card-section,
+.sidebar-card {
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.check-list,
+.step-list,
+.price-list {
+  padding-left: 1.5rem;
+}
+
+.check-list li,
+.step-list li,
+.price-list li {
+  margin-bottom: 0.5rem;
+}
+
+.callout-box {
+  background-color: #e6f0fa;
+  border-left: 5px solid #003d7a;
+  padding: 1rem 1.25rem;
+  margin-top: 1.25rem;
+}
+
+main a:not(.btn) {
+  color: #003d7a;
+  font-weight: bold;
+}
+
+/* 6. FORMULÄR & FLIKAR */
+input[type="checkbox"] {
+  width: 1.5rem;
+  height: 1.5rem;
+  accent-color: #14532d;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Gör hela raden/etiketten till en stor klickyta på minst 48px */
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+}
+
+.checkbox-item label {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  flex: 1;
+  font-weight: normal;
+  cursor: pointer;
+}
+
+/* Stora klickytor på telefonnummer och e-post i kundservice */
+.sidebar-card a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.25rem 0;
+}
+
+.view-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.tab-btn {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #1c1917;
+  background-color: #f4f6f9;
+  border: 2px solid #9ca3af;
+  border-radius: 0.375rem;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background-color: #003d7a;
+  color: #ffffff;
+  border-color: #003d7a;
+}
+
+.booking-form,
+.form-row,
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+label {
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="time"] {
+  min-height: 2.875rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  border: 2px solid #6b7280;  
+  border-radius: 0.375rem;
+}
+
+.form-fieldset {
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  padding: 1rem;
+}
+
+.weekday-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.weekday-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.65rem;
+  background-color: #f4f6f9;
+  border: 1px solid #9ca3af;
+  border-radius: 0.375rem;
+  font-weight: normal;
+  cursor: pointer;
+}
+
+.trip-card {
+  background-color: #f4f6f9;
+  border: 1px solid #9ca3af;
+  border-radius: 0.375rem;
+  padding: 1rem;
+}
+
+.edit-panel {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #9ca3af;
+}
+
+.feedback-box {
+  margin-top: 1rem;
+  padding: 1rem;
+  background-color: #dcfce7;
+  border-left: 5px solid #166534;
+  color: #14532d;
+  font-weight: bold;
+}
+
+.feedback-box.error {
+  background-color: #fee2e2;
+  border-left-color: #991b1b;
+  color: #7f1d1d;
+}
+
+/* 7. SIDFOT */
+.site-footer {
+  background-color: #111827;
+  color: #ffffff;
+  padding: 2rem 0;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.footer-heading {
+  font-size: 1.15rem;
+  font-weight: bold;
+  margin: 0 0 0.5rem 0;
+  color: #ffffff;
+  border: none;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.site-footer a {
+  color: #93c5fd;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+/* Extra regler ENBART för tillgänglighetsredogörelsen */
+.accessibility-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem 0 3rem 0;
+}
+
+.check-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.site-footer a[aria-current="page"] {
+  color: #ffffff;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* 8. RESPONSIVITET (Surfplatta & Dator) */
+@media (min-width: 40rem) {
+  .form-row,
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .form-row .form-group {
+    flex: 1;
+  }
+}
+
+/* 9. LÄTTLÄST LÄGE (Skalar upp allt på hela sidan) */
+html:has(body.easy-read) {
+  font-size: 125%; /* Skalar upp alla rem-mått på mobil/surfplatta */
+}
+
+body.easy-read {
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+}
+
+body.easy-read .card-section,
+body.easy-read .sidebar-card {
+  padding: 2rem;
+}
+
+body.easy-read .check-list li,
+body.easy-read .step-list li,
+body.easy-read .price-list li {
+  margin-bottom: 0.85rem;
+}
+
+@media (min-width: 62rem) {
+  html {
+    font-size: 125%; /* 20px basstorlek på stor skärm */
+  }
+
+  .header-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Två jämna kolumner för informationskorten, full bredd för bokningen under */
+  .main-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .main-column .card-section,
+  .sidebar-column .sidebar-card {
+    margin-bottom: 0;
+  }
+
+  #boka {
+    grid-column: 1 / -1;
+  }
+
+  /* Priser och kundservice i två kolumner under */
+  .sidebar-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    }
+     html:has(body.easy-read) {
+    font-size: 145%; /* Skalar upp allt ytterligare på dator */
+  }
+
+  /* Lägger korten i en enda bred, lugn kolumn så texten inte blir trång */
+  body.easy-read .main-column,
+  body.easy-read .sidebar-column {
+    grid-template-columns: 1fr;
+  }
+/*tillgänglighetsredogörelse*/
+  .accessibility-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .accessibility-grid .card-section:last-child {
+    grid-column: 1 / -1;
+  }
+
+  body.easy-read .accessibility-grid {
+    grid-template-columns: 1fr;
+  }
+}
+  
