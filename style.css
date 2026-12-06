@@ -16,7 +16,7 @@ body {
   background-color: #f7f5f0; /* Varm sand/benvit bakgrund */
 }
 
-p,
+p,   <!-- vill inte ha för långa stycken, max 65 tecken per rad enligt WCAG -->
 li {
   max-width: 65ch; /* Lämplig radlängd enligt WCAG */
 }
@@ -103,7 +103,7 @@ li {
   cursor: pointer;
   align-self: flex-start;
 }
-
+  <!--den här byter färg på knappen när man klickar på den -->
 .btn-easy-read[aria-pressed="true"] {
   background-color: #fef08a;
   color: #111827;
@@ -311,7 +311,7 @@ input[type="time"] {
 
 .weekday-group {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: wrap;  <!-- flex-wrap gör att knapparna radbryts om de inte får plats på en rad -->
   gap: 0.5rem;
   margin-bottom: 1rem;
 }
@@ -357,7 +357,8 @@ input[type="time"] {
   color: #7f1d1d;
 }
 
-/* 7. SIDFOT */
+/* 7. SIDFOT börjar här*/
+
 .site-footer {
   background-color: #111827;
   color: #ffffff;

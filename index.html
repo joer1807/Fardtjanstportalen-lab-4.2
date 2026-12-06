@@ -37,34 +37,35 @@
 
       <!-- Knapp för lättläst läge -->
       <button type="button" id="easy-read-btn" class="btn-easy-read" aria-pressed="false">
-        Lättläst läge: Av
-      </button>
+        Lättläst läge: Av    <!-- ID btn-easy-read är för CSS-->
+      </button>              <!--Class easy-read-btn- för Java sc-->
     </div>
   </header>
 
   <!-- Huvudinnehåll -->
-  <main id="main-content" tabindex="-1">
+   <!-- Id main contenten gör så ma kan hoppa förbi header med skärmläsren-->
+  <main id="main-content" tabindex="-1">    <!-- -1 står för hoppa ö med tab-->
 
-    <!-- Introduktion, snabbval och herobild -->
+    <!-- Introduktion, snabbval-->
     <section class="hero" aria-labelledby="hero-heading">
-      <div class="container hero-grid">
+      <div class="container hero-grid">   <!-- container är för att centrera innehållet och hero-grid är för att göra en grid layout-->
         <div class="hero-content">
           <h1 id="hero-heading">Res tryggt och självständigt med färdtjänst</h1>
           <p class="lead">
             Färdtjänst är till för dig som har en varaktig funktionsnedsättning och stora svårigheter att resa med vanlig buss eller tåg. Här kan du läsa om reglerna, ansöka om tillstånd eller hantera dina resor.
           </p>
 
-          <div class="cta-group">
-            <a href="#boka" class="btn btn-primary">Boka eller ändra resa (BankID)</a>
+          <div class="cta-group">   <!-- Cta står för call to action-->
+            <a href="#boka" class="btn btn-primary">Boka eller ändra resa (BankID)</a>   <!--unika ID knappen under blåa-->
             <a href="#ansokan" class="btn btn-secondary">Ansök om färdtjänst</a>
-          </div>
+          </div>      <!-- bokningsknappar nedtonaden jmf med easy read-->
         </div>
 
 
       </div>
     </section>
 
-    <div class="container content-grid">
+    <div class="container content-grid">    <!-- stora grid containern-->
       <div class="main-column">
 
         <!-- Sektion 1: Vad färdtjänst är och regler -->
@@ -100,7 +101,7 @@
             <li><strong>Behov under resan:</strong> Ange om du använder hjälpmedel (t.ex. rollator, rullstol eller ledarhund) eller behöver <strong>ledsagare</strong>.</li>
             <li><strong>Skicka in ansökan:</strong> Logga in med BankID, fyll i uppgifterna och bifoga ditt intyg.</li>
           </ol>
-          <p>
+          <p>       <!-- två för css, btn samma som övriga knappar, btn-secondary så den skiljer sig-->
             <a href="#boka" class="btn btn-secondary">Starta digital ansökan</a>
           </p>
         </section>
@@ -120,7 +121,7 @@
             </button>
           </div>
 
-          <!-- VY 1: Boka ny resa (visas som standard) -->
+          <!-- VY 1: Boka ny resa (visas som standard) och alla fält som ska fyllas i -->
           <div id="view-book" role="tabpanel" aria-labelledby="tab-book" class="tab-panel">
             <form id="booking-form" class="booking-form" novalidate>
               <div class="form-group">
@@ -161,12 +162,13 @@
                 </div>
               </fieldset>
 
-              <!-- Val för återkommande resa (öppnar panelen nedan vid klick) -->
+              <!-- Val för återkommande resa (öppnar panelen nedan när man klickar) -->
               <div class="checkbox-item">
                 <input type="checkbox" id="recurring-trip" name="recurring" aria-expanded="false" aria-controls="recurring-options">
                 <label for="recurring-trip"><strong>Gör detta till en återkommande resa (varje vecka)</strong></label>
               </div>
 
+              <!--fieldset grupperar formuläret och legend visa rubriken för gruppen-->
               <fieldset id="recurring-options" class="form-fieldset" hidden>
                 <legend>Välj veckodagar och slutdatum</legend>
                 <div class="weekday-group">
@@ -184,11 +186,11 @@
                   <input type="date" id="end-date" name="end-date">
                 </div>
               </fieldset>
-
+                <!-- en riktig formulärknapp som läses av eventlistener-->
               <button type="submit" class="btn btn-primary">Bekräfta bokning</button>
             </form>
 
-            <!-- Bekräftelsebox (dold tills formuläret skickas) -->
+            <!-- Bekräftelsebox (dold tills formuläret skickas java sc märkt) -->
             <div id="booking-feedback" class="feedback-box" role="status" aria-live="polite" hidden></div>
           </div>
 
@@ -198,7 +200,7 @@
             <p id="no-trips-msg">Du har inga bokade resor just nu. Gå till fliken "Boka ny resa" för att boka.</p>
             <div id="trips-list"></div>
             <div id="manage-feedback" class="feedback-box" role="status" aria-live="polite" hidden></div>
-          </div>
+          </div>     <!-- visas när java sc tar bort hidden när man klickar på mina bokade resor-->
         </section>
 
       </div>
@@ -234,7 +236,7 @@
       </aside>
     </div>
   </main>
-
+<!-- Sidfot -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
