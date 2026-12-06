@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", function() {
       switchView(tabBook, tabManage, viewBook, viewManage);
     });
 
-    // När man klickar på "Mina bokade resor": visa mina resor, göm bokningsvyn
+    // När man klickar på "Mina bokade resor": visa mina resor, göm bokningsvyn, switchView är tomma först innan vi klickar. 
     tabManage.addEventListener("click", function() {
       switchView(tabManage, tabBook, viewManage, viewBook);
     });
