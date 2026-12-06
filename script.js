@@ -32,4 +32,39 @@ document.addEventListener("DOMContentLoaded", function() {
 
 //ska kunna växla mellan vyerna boka en resa och mina bokade resor
 
+// Hämta de två flikknapparna från HTML
+  const tabBook = document.getElementById("tab-book");
+  const tabManage = document.getElementById("tab-manage");
 
+  // Hämta de två innehållsrutorna (vyerna) från HTML
+  const viewBook = document.getElementById("view-book");
+  const viewManage = document.getElementById("view-manage");
+
+  // Skapa en återanvändbar funktion som byter aktiv flik och synlig ruta
+  function switchView(activeTab, inactiveTab, showPanel, hidePanel) {
+    //  Gör den valda fliken aktiv (både visuellt och för skärmläsare)
+    activeTab.classList.add("active");
+    activeTab.setAttribute("aria-selected", "true");
+
+    //  Gör den andra fliken inaktiv
+    inactiveTab.classList.remove("active");
+    inactiveTab.setAttribute("aria-selected", "false");
+
+    //  Visa rätt innehållsruta och göm den andra
+    showPanel.hidden = false;
+    hidePanel.hidden = true;
+  }
+
+  // Kontrollera att båda flikknapparna finns på sidan
+  if (tabBook && tabManage) {
+
+    // När man klickar på "Boka ny resa": visa bokningsvyn, göm mina resor
+    tabBook.addEventListener("click", function() {
+      switchView(tabBook, tabManage, viewBook, viewManage);
+    });
+
+    // När man klickar på "Mina bokade resor": visa mina resor, göm bokningsvyn
+    tabManage.addEventListener("click", function() {
+      switchView(tabManage, tabBook, viewManage, viewBook);
+    });
+  }
