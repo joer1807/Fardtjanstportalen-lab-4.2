@@ -29,3 +29,7 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   }
 });
+
+//ska kunna växla mellan vyerna boka en resa och mina bokade resor
+
+
