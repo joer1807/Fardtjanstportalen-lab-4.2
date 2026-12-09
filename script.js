@@ -126,3 +126,16 @@ if (bookingForm) {
     const time = timeInput.value; // Hämtar den valda tiden
     const hasCompanion = document.getElementById("companion").checked; // Kollar om kryssrutan för medresenär är ikryssad (true/false)
     const isRecurring = recurringCheckbox && recurringCheckbox.checked; // Kollar om kryssrutan för återkommande resa finns och är ikryssad (true/false)
+
+        // Skapa en lista (array) med alla obligatoriska fält och det värde användaren har fyllt i
+    const requiredFields = [
+      { input: fromInput, value: from }, // Upphämtningsadress (själva fältet + texten)
+      { input: toInput, value: to }, // Destinationsadress (själva fältet + texten)
+      { input: dateInput, value: date }, // Datum (själva fältet + värdet)
+      { input: timeInput, value: time } // Tid (själva fältet + värdet)
+    ];
+
+    // Leta upp det FÖRSTA fältet i listan som saknar värde (!field.value betyder "inte har ett värde")
+    const firstMissing = requiredFields.find(function(field) {
+      return !field.value; // Returnerar true om fältet är tomt, så .find() stannar på första felet
+    });
