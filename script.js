@@ -97,5 +97,32 @@ const bookingForm = document.getElementById("booking-form");  //bokningsformulä
   });
   }
 
+// Kontrollera att bokningsformuläret finns i HTML-koden
+if (bookingForm) {
 
+  // Lyssna på när formuläret skickas (när man klickar på "Bekräfta bokning")
+  bookingForm.addEventListener("submit", function(event) {
 
+    // Hindra webbläsaren från att ladda om hela sidan (annars tappas bokningen)
+    event.preventDefault();
+
+    // Hämta alla text- och datumfält från formuläret
+    const fromInput = document.getElementById("from-address"); // Fältet för upphämtningsadress
+    const toInput = document.getElementById("to-address"); // Fältet för destinationsadress
+    const dateInput = document.getElementById("travel-date"); // Fältet för resdatum
+    const timeInput = document.getElementById("travel-time"); // Fältet för önskad avresetid
+    const endDateInput = document.getElementById("end-date"); // Fältet för slutdatum (vid återkommande resa)
+
+    // Skapa en function, Lägg alla fält i en lista och gå igenom dem ett efter ett för att nollställa gamla felmarkeringar
+    [fromInput, toInput, dateInput, timeInput, endDateInput].forEach(function(input) {
+      // Om fältet finns på sidan, ta bort eventuellt tidigare felattribut (aria-invalid)
+      if (input) input.removeAttribute("aria-invalid");
+    });
+
+        // Hämta värdena som användaren har skrivit in eller valt i formuläret. Trim =tar bort ev mellanslag. 
+    const from = fromInput.value.trim(); // Hämtar upphämtningsadressen och tar bort onödiga mellanslag (.trim())
+    const to = toInput.value.trim(); // Hämtar destinationsadressen och tar bort onödiga mellanslag
+    const date = dateInput.value; // Hämtar det valda datumet
+    const time = timeInput.value; // Hämtar den valda tiden
+    const hasCompanion = document.getElementById("companion").checked; // Kollar om kryssrutan för medresenär är ikryssad (true/false)
+    const isRecurring = recurringCheckbox && recurringCheckbox.checked; // Kollar om kryssrutan för återkommande resa finns och är ikryssad (true/false)
