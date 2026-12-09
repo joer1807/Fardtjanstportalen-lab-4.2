@@ -195,3 +195,10 @@ if (bookingForm) {
 
           return; // Avbryt bokningen direkt så att ingenting sparas förrän felet är rättat
         }
+                // Om både veckodag och slutdatum är ifyllda: klistra ihop texten till kvittot med +
+        recurringText = "<br><strong>Återkommande:</strong> Varje " + selectedDays.join(", ") + " t.o.m. " + endDate + ".";
+
+        // Klistra även ihop ett eget stycke (<p>) för återkommande resa till kortet under "Mina bokade resor"
+        recurringCardHtml = "<p><strong>Återkommande:</strong> Varje " + selectedDays.join(", ") + " t.o.m. " + endDate + "</p>";
+      } // <-- Stänger if (isRecurring)-blocket
+
