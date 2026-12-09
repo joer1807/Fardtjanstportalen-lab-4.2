@@ -202,11 +202,84 @@ if (bookingForm) {
         recurringCardHtml = "<p><strong>Återkommande:</strong> Varje " + selectedDays.join(", ") + " t.o.m. " + endDate + "</p>";
       } // <-- Stänger if (isRecurring)-blocket
 
-// Hämta alla ikryssade rutor för hjälpmedel/sällskap (Rollator, Rullstol, Medresenär) och spara deras värden i en lista
-    const aids = Array.from(
+    // Hämta alla ikryssade rutor för hjälpmedel/sällskap (Rollator, Rullstol, Medresenär) och spara deras värden i en lista
+    const aids = Array.from(   //kommer från HTML aid-rollator/aids. 
       document.querySelectorAll('input[name="aids"]:checked')
     ).map(function(cb) {
       return cb.value; // Plockar ut namnet (t.ex. "Rollator") från varje ikryssad ruta
     });
 
-    
+    // Standardtext för hjälpmedel om inget är ikryssat
+    let aidsText = "Inga angivna";
+
+    // Om minst ett val är ikryssat (fler än 0 i listan), slå ihop dem med kommatecken
+    if (aids.length > 0) {
+      aidsText = aids.join(", ");
+    }
+
+    // Standardpris för resan är 45 kr
+    let totalPrice = 45;
+
+    // Om medresenär är ikryssad (hasCompanion är true), ändra priset till 90 kr
+    if (hasCompanion) {
+      totalPrice = 90;
+    }
+
+       // Öka räknaren för antal bokade resor med 1 (t.ex. från 0 till 1)
+    tripCount++;
+
+    // Uppdatera texten på fliken "Mina bokade resor" så den visar nya antalet inom parentes
+    tabManage.textContent = "Mina bokade resor (" + tripCount + ")";
+
+    // Dölj texten "Du har inga bokade resor just nu" eftersom vi nu har minst en resa
+    if (noTripsMsg) noTripsMsg.hidden = true;
+
+    // Dölj eventuella gamla meddelanden under fliken "Mina bokade resor"
+    if (manageFeedback) manageFeedback.hidden = true;
+
+    // Spara resans uppgifter i nya variabler med "let" så att de kan uppdateras om användaren ändrar resan senare
+    let currentFrom = from; // Aktuell upphämtningsadress
+    let currentTo = to; // Aktuell destinationsadress
+    let currentDate = date; // Aktuellt datum
+    let currentTime = time; // Aktuell hämtningstid
+
+    // Skapa en ny <div> i minnet som ska bli själva kortet för den bokade resan
+    const tripCard = document.createElement("div");
+
+    // Ge kortet CSS-klassen "trip-card" så det får rätt ram, bakgrund och luft
+    tripCard.className = "trip-card";
+
+    // Fyll kortet med HTML-innehåll (resans uppgifter, knappar och den dolda panelen för att ändra resan)
+    tripCard.innerHTML =
+      '<p class="trip-datetime"><strong>Datum:</strong> ' + currentDate + ', kl. ' + currentTime + '</p>' +
+      '<p class="trip-from"><strong>Från:</strong> ' + currentFrom + '</p>' +
+      '<p class="trip-to"><strong>Till:</strong> ' + currentTo + '</p>' +
+      '<p><strong>Tillval:</strong> ' + aidsText + '</p>' +
+      recurringCardHtml + // Lägger in raden om återkommande resa (om vald, annars tom sträng)
+      '<div class="cta-group">' +
+        // Knapp för att öppna/stänga ändringspanelen (med tydlig aria-label för Leos skärmläsare)
+        '<button type="button" class="btn btn-secondary edit-time-btn" aria-expanded="false" aria-label="Ändra resa till ' + currentTo + ' den ' + currentDate + '">Ändra resa</button>' +
+        // Knapp för att avboka resan (med tydlig aria-label för Leos skärmläsare)
+        '<button type="button" class="btn btn-danger cancel-btn" aria-label="Avboka resa till ' + currentTo + ' den ' + currentDate + '">Avboka resa</button>' +
+      '</div>' +
+      // Dold panel som fälls ut när man klickar på "Ändra resa"
+      '<div class="edit-panel" hidden>' +
+        '<div class="form-group">' +
+          '<label>Ny upphämtningsadress:' +
+            '<input type="text" class="new-from-input" value="' + currentFrom + '">' +
+          '</label>' +
+          '<label>Ny destinationsadress:' +
+            '<input type="text" class="new-to-input" value="' + currentTo + '">' +
+          '</label>' +
+          '<div class="form-row">' +
+            '<label>Nytt datum:' +
+              '<input type="date" class="new-date-input" value="' + currentDate + '">' +
+            '</label>' +
+            '<label>Ny hämtningstid:' +
+              '<input type="time" class="new-time-input" value="' + currentTime + '">' +
+            '</label>' +
+          '</div>' +
+          // Knapp för att spara de nya uppgifterna
+          '<button type="button" class="btn btn-primary save-time-btn">Spara ändringar</button>' +
+        '</div>' +
+      '</div>';
