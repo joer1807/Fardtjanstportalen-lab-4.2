@@ -68,3 +68,19 @@ document.addEventListener("DOMContentLoaded", function() {
       switchView(tabManage, tabBook, viewManage, viewBook);
     });
   }
+
+// här kommer bokningsformuläret med återkommande resa/hantera sin resa 
+//hämta först ID:na 
+
+const bookingForm = document.getElementById("booking-form");  //bokningsformuläret
+  const bookingFeedback = document.getElementById("booking-feedback");  //rutan för feedback
+  const recurringCheckbox = document.getElementById("recurring-trip"); //lyssnar på knappen sen fälls rutan för återkommande resa
+  const recurringOptions = document.getElementById("recurring-options"); //veckodagar och slutdatum, fälls ut. 
+  const tripsList = document.getElementById("trips-list"); //alla resor man bokat fältet
+  const noTripsMsg = document.getElementById("no-trips-msg");//texten visar att inga resor är bokade. 
+  const manageFeedback = document.getElementById("manage-feedback"); // Rutan som visar meddelande när man ändrar eller avbokar en resa
+  let tripCount = 0; //den här håller koll på antalet bokade resor. Börjar på noll då. 
+
+
+
+
