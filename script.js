@@ -202,3 +202,11 @@ if (bookingForm) {
         recurringCardHtml = "<p><strong>Återkommande:</strong> Varje " + selectedDays.join(", ") + " t.o.m. " + endDate + "</p>";
       } // <-- Stänger if (isRecurring)-blocket
 
+// Hämta alla ikryssade rutor för hjälpmedel/sällskap (Rollator, Rullstol, Medresenär) och spara deras värden i en lista
+    const aids = Array.from(
+      document.querySelectorAll('input[name="aids"]:checked')
+    ).map(function(cb) {
+      return cb.value; // Plockar ut namnet (t.ex. "Rollator") från varje ikryssad ruta
+    });
+
+    
