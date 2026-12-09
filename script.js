@@ -138,4 +138,21 @@ if (bookingForm) {
     // Leta upp det FÖRSTA fältet i listan som saknar värde (!field.value betyder "inte har ett värde")
     const firstMissing = requiredFields.find(function(field) {
       return !field.value; // Returnerar true om fältet är tomt, så .find() stannar på första felet
-    });
+    });  //om first missing hittar ett tom fält kommer booking feedback. 
+
+        // Om minst ett obligatoriskt fält saknas (firstMissing innehåller det första tomma fältet)
+    if (firstMissing) {
+
+      // Gå igenom alla fyra fält och markera samtliga tomma fält som ogiltiga
+      requiredFields.forEach(function(field) {
+        // Om fältet saknar värde (!field.value), sätt aria-invalid="true" för skärmläsaren
+        if (!field.value) field.input.setAttribute("aria-invalid", "true");
+      });
+
+      bookingFeedback.hidden = false; // Gör meddelanderutan synlig på skärmen
+      bookingFeedback.classList.add("error"); // Lägger till klassen "error" så rutan blir röd
+      bookingFeedback.textContent =
+        "Vänligen fyll i upphämtningsadress, destinationsadress, datum och tid."; // Skriver ut felmeddelandet
+      firstMissing.input.focus(); // Flyttar markören (fokus) direkt till det första tomma fältet
+      return; // Avbryter funktionen direkt så att ingen ogiltig resa bokas
+    }
