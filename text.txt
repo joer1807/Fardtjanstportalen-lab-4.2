@@ -1,0 +1,66 @@
+// 1. Hämta knappen från HTML-dokumentet
+const easyReadBtn = document.getElementById("easy-read-btn");
+
+// 2. Kontrollera att knappen finns och starta en eventListener som väntar på klick
+if (easyReadBtn) {
+    easyReadBtn.addEventListener("click", function () {
+
+        // 3. LÄSA AV: Kolla knappens nuvarande läge via ARIA-attributet (ger true eller false)
+        const isPressed = easyReadBtn.getAttribute("aria-pressed") === "true";
+
+        // 4. VÄNDA VÄRDET: Utropstecknet (!) gör om true till false, och false till true
+        const nextState = !isPressed;
+
+        // 5. DOM-MANIPULATION (kopplingen till CSS): Lägger till eller tar bort klassen "easy-read" på <body>
+        document.body.classList.toggle("easy-read", nextState);
+
+        // 6. DOM-MANIPULATION (tillgänglighet): Uppdaterar aria-pressed så skärmläsaren hör om läget är på eller av
+        easyReadBtn.setAttribute("aria-pressed", String(nextState));
+
+        // 7. DOM-MANIPULATION (text): Byter texten inuti knappen beroende på om nextState är sant eller falskt
+        if (nextState) {
+            easyReadBtn.textContent = "Lättläst läge: På";
+        } else {
+            easyReadBtn.textContent = "Lättläst läge: Av";
+        }
+    });
+}
+// 
+
+
+och såhär i css 
+/* Skalar upp hela sidans basstorlek (alla rem-mått) till 125 % */
+html:has(body.easy-read) {
+  font-size: 125%;
+}
+
+/* Ökar radavstånd och bokstavsavstånd för att göra texten luftigare */
+body.easy-read {
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+}
+
+/* Ger mer luft inuti korten och mellan listpunkterna */
+body.easy-read .card-section,
+body.easy-read .sidebar-card {
+  padding: 2rem;
+}
+
+body.easy-read .check-list li,
+body.easy-read .step-list li,
+body.easy-read .price-list li {
+  margin-bottom: 0.85rem;
+}
+
+/* På stor skärm: skalar upp till 145 % och lägger korten i en enda lugn kolumn */
+@media (min-width: 62rem) {
+  html:has(body.easy-read) {
+    font-size: 145%;
+  }
+
+  body.easy-read .main-column,
+  body.easy-read .sidebar-column,
+  body.easy-read .accessibility-grid {
+    grid-template-columns: 1fr;
+  }
+}
