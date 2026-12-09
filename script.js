@@ -141,7 +141,7 @@ if (bookingForm) {
     });  //om first missing hittar ett tom fält kommer booking feedback. 
 
         // Om minst ett obligatoriskt fält saknas (firstMissing innehåller det första tomma fältet)
-    if (firstMissing) {
+    if (firstMissing) { 
 
       // Gå igenom alla fyra fält och markera samtliga tomma fält som ogiltiga
       requiredFields.forEach(function(field) {
