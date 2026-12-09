@@ -376,4 +376,22 @@ if (bookingForm) {
             tabManage.focus(); // Flytta markören tryggt till flikknappen "Mina bokade resor" eftersom kortet med avbokningsknappen är borta
         }); // <-- Stänger cancelBtn.addEventListener, Utan tabManage.focus() skulle fokus hamna i tomma intet längst upp på sidan, vilket gör det svårt för skärmläsaranvändare att veta var de befinner sig.
 
+            // Lägg in det färdiga reskortet i behållaren under fliken "Mina bokade resor"
+    tripsList.appendChild(tripCard);
+
+    // Dölj bokningsformuläret så att användaren inte råkar klicka på "Bekräfta bokning" två gånger av misstag
+    bookingForm.hidden = true;   //ska form vara gömt- true isåfall. 
+
+    // Gör bekräftelserutan (kvittot) synlig
+    bookingFeedback.hidden = false;
+
+    // Ta bort eventuell röd felklass så att rutan blir grön
+    bookingFeedback.classList.remove("error");
+
+    // DOM manipulation! Fyll bekräftelserutan med kvittotexten och knappen "Boka en till resa"
+    bookingFeedback.innerHTML =
+      "<strong>Din resa är bokad!</strong><br>" +
+      "Från " + from + " till " + to + " den " + date + " kl. " + time + "." + recurringText + "<br>" +
+      "Beräknad egenavgift per resa: " + totalPrice + " kr. Du hittar resan under \"Mina bokade resor\".<br><br>" +
+      '<button type="button" id="book-another-btn" class="btn btn-secondary">Boka en till resa</button>';
 
