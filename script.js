@@ -82,5 +82,20 @@ const bookingForm = document.getElementById("booking-form");  //bokningsformulä
   let tripCount = 0; //den här håller koll på antalet bokade resor. Börjar på noll då. 
 
 
+  //IF- kontollerar att både kryssrutan och panelen finns i HTML-koden
+
+  if (recurringCheckbox && recuringOptions) {
+
+    //lyssnar på om rutan kryssas i eller ur
+     recurringCheckbox.addEventListener("change", function() {
+     // Spara om rutan är ikryssad (true) eller inte (false)
+    const isChecked = recurringCheckbox.checked;
+      // Visa panelen om rutan är ikryssad (hidden = false), annars dölj den (hidden = true)
+    recurringOptions.hidden = !isChecked;
+     // Tala om för skärmläsaren om panelen under kryssrutan nu är öppen ("true") eller stängd ("false")
+    recurringCheckbox.setAttribute("aria-expanded", String(isChecked));
+  });
+  }
+
 
 
