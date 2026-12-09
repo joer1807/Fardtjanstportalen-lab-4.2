@@ -156,3 +156,42 @@ if (bookingForm) {
       firstMissing.input.focus(); // Flyttar markören (fokus) direkt till det första tomma fältet
       return; // Avbryter funktionen direkt så att ingen ogiltig resa bokas
     }
+
+    //lyssnar av och skapar plats för ev återkommande resan här. Ingen eventlistener. 
+    // Skapa två tomma textvariabler för återkommande resa (används i kvittot och på reskortet)
+    let recurringText = "";
+    let recurringCardHtml = "";  //om detta ska fyllas i kortet med bokade resan. 
+
+    // Kontrollera om kryssrutan för återkommande resa är ikryssad
+    if (isRecurring) {
+
+      // Hämta alla ikryssade veckodagar och spara namnen (t.ex. "Måndag") i en lista
+      const selectedDays = Array.from(  //skapar en array här. 
+        document.querySelectorAll('input[name="weekdays"]:checked')
+      ).map(function(cb) {
+        return cb.value; // Hämtar veckodagens namn från varje ikryssad ruta
+      });
+
+      // Hämta det valda slutdatumet från datumfältet, ID endDate kommer från input i HTML. 
+      const endDate = endDateInput.value;
+
+              // Kontrollera om listan med valda veckodagar är tom (0 stycken) ELLER (||) om slutdatum saknas (!endDate)
+        if (selectedDays.length === 0 || !endDate) {
+
+          bookingFeedback.hidden = false; // Gör meddelanderutan synlig på skärmen
+          bookingFeedback.classList.add("error"); // Lägger till klassen "error" så rutan blir röd, kopplar till CSS feedback box error 
+          bookingFeedback.textContent =
+            "Välj minst en veckodag och ett slutdatum för din återkommande resa."; // Skriver ut felmeddelandet
+
+          // Om användaren glömt att välja veckodag, inget hämtas i arrayen då:
+          if (selectedDays.length === 0) {   //selectedDays är en array. 
+            const firstWeekday = document.querySelector('input[name="weekdays"]'); // Hämta första kryssrutan (Måndag)
+            if (firstWeekday) firstWeekday.focus(); // Flytta markören direkt till Måndag så man kan kryssa i
+          } else {
+            // Annars var veckodag vald men slutdatum saknades:
+            endDateInput.setAttribute("aria-invalid", "true"); // Markera slutdatumet som ogiltigt (ger röd ram + info till skärmläsare)
+            endDateInput.focus(); // Flytta markören direkt till datumfältet
+          }
+
+          return; // Avbryt bokningen direkt så att ingenting sparas förrän felet är rättat
+        }
