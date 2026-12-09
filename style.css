@@ -223,6 +223,13 @@ main a:not(.btn) {
 }
 
 /* 6. FORMULÄR & FLIKAR */
+
+/* Markerar formulärfält som har fått fel (aria-invalid="true" från JavaScript) */
+input[aria-invalid="true"] {     /*läses upp mha aria om invalid här
+  border-color: #991b1b;     /* Mörkröd kantlinje med hög kontrast så fältet syns tydligt */
+  background-color: #fef2f2; /* Svagt ljusröd bakgrund i rutan som förstärker varningen */
+}
+
 input[type="checkbox"] {
   width: 1.5rem;
   height: 1.5rem;
