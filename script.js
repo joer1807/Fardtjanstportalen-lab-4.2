@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", function() {
       // den här koden byter texten på knappen på/av
       easyReadBtn.textContent = nextState ? "Lättläst läge: På" : "Lättläst läge: Av";
     });
-  }
+  
 });
 
 //ska kunna växla mellan vyerna boka en resa och mina bokade resor
