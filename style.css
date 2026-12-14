@@ -116,7 +116,8 @@ li {
 .hero {
   background-color: #ffffff;
   border-bottom: 2px solid #d1d5db;
-  padding: 2rem 0;
+  padding: 2rem 2rem;
+  border-radius: 0.5rem;
 }
 
 h1 {
@@ -142,6 +143,7 @@ h3 {
   font-size: 1.15rem;
   font-weight: 600;
   color: #374151;
+  border-radius: 0.5rem;
 }
 
 .cta-group {
