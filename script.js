@@ -233,11 +233,11 @@ document.addEventListener("DOMContentLoaded", function () {
             let currentDate = date;
             let currentTime = time;
 
-            // Skapa en ny div för reskortet
+            // Skapa en ny div för reskortet i minnet för en bokning 
             const tripCard = document.createElement("div");
             tripCard.className = "trip-card";
 
-            tripCard.innerHTML =
+            tripCard.innerHTML =  //fyller i rutan med all bokningsdata
                 '<p class="trip-datetime"><strong>Datum:</strong> ' + currentDate + ', kl. ' + currentTime + '</p>' +
                 '<p class="trip-from"><strong>Från:</strong> ' + currentFrom + '</p>' +
                 '<p class="trip-to"><strong>Till:</strong> ' + currentTo + '</p>' +
@@ -341,7 +341,7 @@ document.addEventListener("DOMContentLoaded", function () {
             });
  
             // Lägg in det färdiga reskortet i listan under "Mina bokade resor"
-            tripsList.appendChild(tripCard);
+            tripsList.appendChild(tripCard);   //blir då mina bokade resor
 
             // Dölj formuläret och visa kvittot
             bookingForm.hidden = true;
