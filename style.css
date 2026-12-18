@@ -177,7 +177,7 @@ li {
 .hero {
   background-color: var(--color-surface);
   border-bottom: 2px solid var(--color-border);
-  padding: 2rem 0;
+  padding: 2rem 2rem;
 }
 
 /* Tydligare skillnader mellan huvudrubrik, underrubriker och brödtext */
