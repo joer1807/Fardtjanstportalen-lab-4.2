@@ -121,7 +121,15 @@ document.addEventListener("DOMContentLoaded", function () {
             const to = toInput.value.trim(); // Hämtar destinationsadressen och tar bort onödiga mellanslag
             const date = dateInput.value; // Hämtar det valda datumet
             const time = timeInput.value; // Hämtar den valda tiden
-            const hasCompanion = document.getElementById("companion").checked; // Kollar om medresenär är ikryssad
+
+            // Hämta fälten för ledsagare, antal medresenärer och meddelande till föraren
+            const escortCheckbox = document.getElementById("escort"); // Kryssruta för beviljad ledsagare (0 kr)
+            const companionSelect = document.getElementById("companion-count"); // Rullgardinslista för antal medresenärer
+            const driverNoteInput = document.getElementById("driver-note"); // Textfält för valfritt meddelande till föraren
+
+            const hasEscort = escortCheckbox ? escortCheckbox.checked : false; // True om beviljad ledsagare är ikryssad
+            const companionCount = companionSelect ? Number(companionSelect.value) : 0; // Gör om valt antal medresenärer till siffra (0, 1 eller 2)
+            const driverNote = driverNoteInput ? driverNoteInput.value.trim() : ""; // Hämtar meddelandet utan onödiga mellanslag
             const isRecurring = recurringCheckbox && recurringCheckbox.checked; // Kollar om återkommande resa är ikryssad
 
             // Skapa en lista (array) med alla obligatoriska fält och det värde användaren har fyllt i
@@ -186,22 +194,32 @@ document.addEventListener("DOMContentLoaded", function () {
                 recurringCardHtml = "<p><strong>Återkommande:</strong> Varje " + selectedDays.join(", ") + " t.o.m. " + endDate + "</p>";
             }
 
-            // Hämta alla ikryssade rutor för hjälpmedel/sällskap
+
+         // Hämta alla ikryssade rutor för hjälpmedel (rollator, rullstol, elrullstol, ledarhund)
             const aids = Array.from(
                 document.querySelectorAll('input[name="aids"]:checked')
             ).map(function (cb) {
                 return cb.value;
             });
 
-            let aidsText = "Inga angivna";
-            if (aids.length > 0) {
-                aidsText = aids.join(", ");
+            // Skapa en lista för sällskap under resan (beviljad ledsagare och/eller medresenärer)
+            const companyList = [];
+            if (hasEscort) {
+                companyList.push("Beviljad ledsagare"); // Kostnadsfri ledsagare (0 kr)
+            }
+            if (companionCount === 1) {
+                companyList.push("1 medresenär"); // Singular vid 1 medresenär
+            } else if (companionCount > 1) {
+                companyList.push(companionCount + " medresenärer"); // Plural vid 2 eller fler
             }
 
-            let totalPrice = 45;
-            if (hasCompanion) {
-                totalPrice = 90;
-            }
+            // Formatera texterna som ska visas på reskortet (eller standardtext om inget valts)
+            const aidsText = aids.length > 0 ? aids.join(", ") : "Inga hjälpmedel";
+            const companyText = companyList.length > 0 ? companyList.join(", ") : "Reser ensam";
+            const noteCardHtml = driverNote ? "<p><strong>Info till förare:</strong> " + driverNote + "</p>" : "";
+
+            // Räkna ut total egenavgift: 45 kr grundavgift + 45 kr per medresenär (ledsagare är 0 kr)
+            const totalPrice = 45 + (companionCount * 45);
 
             // Öka räknaren för antal bokade resor med 1
             tripCount++;
@@ -223,7 +241,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 '<p class="trip-datetime"><strong>Datum:</strong> ' + currentDate + ', kl. ' + currentTime + '</p>' +
                 '<p class="trip-from"><strong>Från:</strong> ' + currentFrom + '</p>' +
                 '<p class="trip-to"><strong>Till:</strong> ' + currentTo + '</p>' +
-                '<p><strong>Tillval:</strong> ' + aidsText + '</p>' +
+                '<p><strong>Hjälpmedel:</strong> ' + aidsText + '</p>' +
+                '<p><strong>Sällskap:</strong> ' + companyText + '</p>' +
+                noteCardHtml +
                 recurringCardHtml +
                 '<div class="cta-group">' +
                     '<button type="button" class="btn btn-secondary edit-time-btn" aria-expanded="false" aria-label="Ändra resa till ' + currentTo + ' den ' + currentDate + '">Ändra resa</button>' +
@@ -250,7 +270,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 '</div>';
 
 
-                    // Hämta knappar, fält och texter INUTI just detta reskort
+            // Hämta knappar, fält och texter INUTI just detta reskort
             const editBtn = tripCard.querySelector(".edit-time-btn");
             const cancelBtn = tripCard.querySelector(".cancel-btn");
             const editPanel = tripCard.querySelector(".edit-panel");
