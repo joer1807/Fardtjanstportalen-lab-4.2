@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ansök om färdtjänst – Färdtjänstportalen</title>
+
+  <!-- Google Fonts: Inter för god läsbarhet -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <link rel="icon" type="image/png" sizes="32x32" href="photo/favicon-32x32.png">
+</head>
+
+<body>
+
+  <!-- Hoppa-länk för tangentbord och skärmläsare -->
+  <a href="#main-content" class="skip-link">Hoppa direkt till huvudinnehållet</a>
+
+  <!-- Sidhuvud -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="index.html" class="logo">
+          <img src="photo/favicon-32x32.png" alt="" width="32" height="32" class="logo-img">
+          <span>Färdtjänstportalen</span>
+        </a>
+        <span class="tagline">Kollektivtrafik för dig som har svårt att förflytta dig utan hjälp</span>
+      </div>
+
+      <nav aria-label="Huvudmeny" class="main-nav">
+        <ul>
+          <li><a href="index.html">Boka och hantera resa</a></li>
+          <li><a href="om-fardtjanst.html" aria-current="page">Om färdtjänst och ansökan</a></li>
+          <li><a href="tillganglighet.html">Tillgänglighet</a></li>
+        </ul>
+      </nav>
+
+      <!-- Knapp för lättläst läge -->
+      <button type="button" id="easy-read-btn" class="btn-easy-read" aria-pressed="false">
+        <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+        </svg>
+        <span class="easy-read-label">Lättläst läge: Av</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Huvudinnehåll -->
+  <main id="main-content" tabindex="-1">
+
+    <!-- Sidintroduktion -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <h1 id="hero-heading">Ansök om färdtjänsttillstånd</h1>
+        <p class="lead">
+          Fyll i din ansökan digitalt och bifoga ditt läkarutlåtande, eller beställ hem en pappersblankett med posten.
+        </p>
+        <div class="cta-group">
+          <a href="om-fardtjanst.html" class="btn btn-secondary">
+            <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Tillbaka till regler och information
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container content-grid">
+      <div class="main-column">
+
+        <!-- Sektion 1: Digital ansökan -->
+        <section id="digital-ansokan" aria-labelledby="heading-digital" class="card-section">
+          <h2 id="heading-digital" class="heading-with-icon">
+            <svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            Digital ansökan
+          </h2>
+          <p>Fyll i dina uppgifter nedan. Fält markerade med * är obligatoriska.</p>
+
+          <form id="application-form" class="booking-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="applicant-name">För- och efternamn *</label>
+                <input type="text" id="applicant-name" name="applicant-name" required placeholder="Exempel: Anna Andersson">
+              </div>
+
+              <div class="form-group">
+                <label for="applicant-ssn">Personnummer (ÅÅÅÅMMDD-XXXX) *</label>
+                <input type="text" id="applicant-ssn" name="applicant-ssn" required placeholder="Exempel: 19550412-1234">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="applicant-phone">Telefonnummer *</label>
+                <input type="text" id="applicant-phone" name="applicant-phone" required placeholder="Exempel: 070-123 45 67">
+              </div>
+
+              <div class="form-group">
+                <label for="applicant-address">Folkbokföringsadress *</label>
+                <input type="text" id="applicant-address" name="applicant-address" required placeholder="Exempel: Storgatan 12, 141 30 Huddinge">
+              </div>
+            </div>
+
+            <!-- Hjälpmedel och behov -->
+            <fieldset class="form-fieldset">
+              <legend>Vilka hjälpmedel och behov har du vid resa?</legend>
+              <div class="checkbox-item">
+                <input type="checkbox" id="app-rollator" name="app-needs" value="Rollator">
+                <label for="app-rollator">Rollator</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="app-wheelchair" name="app-needs" value="Manuell rullstol">
+                <label for="app-wheelchair">Manuell rullstol</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="app-electric" name="app-needs" value="Elrullstol">
+                <label for="app-electric">Elrullstol (kräver rullstolstaxi med ramp)</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="app-escort" name="app-needs" value="Behov av ledsagare">
+                <label for="app-escort">Jag ansöker även om rätt till kostnadsfri ledsagare</label>
+              </div>
+            </fieldset>
+
+            <div class="form-group">
+              <label for="medical-cert">Bifoga läkarutlåtande (PDF eller bild)</label>
+              <input type="file" id="medical-cert" name="medical-cert" accept=".pdf,.jpg,.jpeg,.png">
+            </div>
+
+            <div class="form-group">
+              <label for="application-note">Beskriv dina svårigheter att resa med allmän kollektivtrafik *</label>
+              <input type="text" id="application-note" name="application-note" required placeholder="Exempel: Kan inte gå till hållplats eller kliva ombord på buss">
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              Signera och skicka ansökan (BankID)
+            </button>
+          </form>
+
+          <div id="application-feedback" class="feedback-box" role="status" aria-live="polite" hidden></div>
+        </section>
+
+        <!-- Sektion 2: Beställ pappersblankett -->
+        <section id="blankett" aria-labelledby="heading-blankett" class="card-section">
+          <h2 id="heading-blankett" class="heading-with-icon">
+            <svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            Beställ hem pappersblankett
+          </h2>
+          <p>Saknar du e-legitimation? Fyll i ditt namn och din adress så skickar vi en ansökningsblankett och svarskuvert hem till dig inom 2–3 vardagar.</p>
+
+          <form id="paper-form" class="booking-form" novalidate>
+            <div class="form-group">
+              <label for="paper-name">Namn *</label>
+              <input type="text" id="paper-name" name="paper-name" required placeholder="Exempel: Erik Eriksson">
+            </div>
+
+            <div class="form-group">
+              <label for="paper-address">Gatuadress och postnummer *</label>
+              <input type="text" id="paper-address" name="paper-address" required placeholder="Exempel: Parkvägen 4, 141 31 Huddinge">
+            </div>
+
+            <button type="submit" class="btn btn-secondary">
+              <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Skicka blankett till min adress
+            </button>
+          </form>
+
+          <div id="paper-feedback" class="feedback-box" role="status" aria-live="polite" hidden></div>
+        </section>
+
+      </div>
+
+      <!-- Sidospalt: Handläggning och kontakt -->
+      <aside class="sidebar-column" aria-label="Handläggning och kundservice">
+        <section class="sidebar-card" aria-labelledby="heading-process">
+          <h2 id="heading-process" class="heading-with-icon">
+            <svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
