@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Det lättlästa läget först 
 
-    // leta upp knappen för lättläst läge i HTML koden. 
+    // leta upp knappen för lättläst läge i HTML koden. blir grid column om aktiverat. 
     const easyReadBtn = document.getElementById("easy-read-btn");
 
     // kollar om knappen finns på html
