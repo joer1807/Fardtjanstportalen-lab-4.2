@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Om färdtjänst och ansökan – Färdtjänstportalen</title>
+
+  <!-- Google Fonts: Inter för god läsbarhet -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Hoppa-länk för tangentbord och skärmläsare -->
+  <a href="#main-content" class="skip-link">Hoppa direkt till huvudinnehållet</a>
+
+  <!-- Sidhuvud -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="index.html" class="logo">Färdtjänstportalen</a>
+        <span class="tagline">Kollektivtrafik för dig som har svårt att förflytta dig utan hjälp</span>
+      </div>
+
+      <nav aria-label="Huvudmeny" class="main-nav">
+        <ul>
+          <li><a href="index.html">Boka och hantera resa</a></li>
+          <li><a href="om-fardtjanst.html" aria-current="page">Om färdtjänst och ansökan</a></li>
+          <li><a href="tillganglighet.html">Tillgänglighet</a></li>
+        </ul>
+      </nav>
+
+      <!-- Knapp för lättläst läge -->
+      <button type="button" id="easy-read-btn" class="btn-easy-read" aria-pressed="false">
+        <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+        </svg>
+        <span class="easy-read-label">Lättläst läge: Av</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Huvudinnehåll -->
+  <main id="main-content" tabindex="-1">
+
+    <!-- Sidintroduktion -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <h1 id="hero-heading">Om färdtjänst och ansökan</h1>
+        <p class="lead">
+          Här får du veta vem som kan beviljas färdtjänst, vilka regler som gäller och hur du ansöker om tillstånd.
+        </p>
+        <div class="cta-group">
+          <a href="#ansokan" class="btn btn-primary">
+            <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            Gå direkt till ansökan
+          </a>
+          <a href="index.html" class="btn btn-secondary">Tillbaka till resebokningen</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container content-grid">
+      <div class="main-column">
+
+        <!-- Sektion 1: Vad färdtjänst är och regler -->
+        <section id="regler" aria-labelledby="heading-regler" class="card-section">
+          <h2 id="heading-regler" class="heading-with-icon">
+            <svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            Vad är färdtjänst och vilka regler gäller?
+          </h2>
+          <p>
+            Färdtjänst är en särskilt anordnad kollektivtrafik som körs med personbil eller specialfordon, till exempel rullstolstaxi. Verksamheten styrs av lagen om färdtjänst (1997:736).
+          </p>
+
+          <h3>Grundkrav för att beviljas färdtjänst</h3>
+          <ul class="check-list">
+            <li>Du måste vara folkbokförd i den kommun där du ansöker.</li>
+            <li>Funktionsnedsättningen måste bedömas bestå i minst <strong>tre månader</strong>.</li>
+            <li>Du ska ha väsentliga svårigheter att förflytta dig på egen hand eller resa med allmän kollektivtrafik.</li>
+          </ul>
+
+          <aside class="callout-box" aria-label="Viktigt att veta om andra resor">
+            <h3 class="heading-with-icon">
+              <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              Skillnad mot sjukresor och riksfärdtjänst
+            </h3>
+            <p>
+              Färdtjänst gäller inte för resor till läkare, tandvård eller behandling – då gäller i stället <strong>sjukresor</strong>. Ska du resa längre sträckor utanför kommunen ansöker du om <strong>riksfärdtjänst</strong>.
+            </p>
+          </aside>
+        </section>
+
+        <!-- Sektion 2: Ansökan -->
+        <section id="ansokan" aria-labelledby="heading-ansokan" class="card-section">
+          <h2 id="heading-ansokan" class="heading-with-icon">
+            <svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            Så ansöker du om färdtjänst
+          </h2>
+          <p>
+            Du kan ansöka digitalt med e-legitimation eller via pappersblankett. Förbered följande innan du skickar in din ansökan:
+          </p>
+          <ol class="step-list">
+            <li>Skaffa ett <strong>läkarutlåtande</strong> som beskriver dina svårigheter att förflytta dig.</li>
+            <li>Beskriv dina behov under resan, till exempel om du använder rollator, rullstol, ledarhund eller behöver ledsagare.</li>
+            <li>Logga in med BankID, fyll i uppgifterna och bifoga ditt medicinska intyg.</li>
+          </ol>
+
+          <div class="cta-group">
+            <a href="index.html#boka" class="btn btn-primary">Starta digital ansökan (BankID)</a>
+            <a href="index.html#kontakt" class="btn btn-secondary">Beställ pappersblankett</a>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Sidospalt: Priser och kontakt -->
+      <aside class="sidebar-column" aria-label="Priser och kundservice">
+        <section class="sidebar-card" aria-labelledby="heading-prices">
+          <h2 id="heading-prices" class="heading-with-icon">
+            <svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+              <line x1="2" y1="10" x2="22" y2="10"></line>
+            </svg>
+            Vad kostar en resa?
+          </h2>
+          <p>Du betalar en egenavgift för varje enkelresa:</p>
+          <ul class="price-list">
+            <li>Inom tätort: <strong>45 kr</strong></li>
+            <li>Utanför tätort: <strong>75 kr</strong></li>
+            <li>Beviljad ledsagare: <strong>0 kr</strong></li>
+            <li>Medresenär: <strong>45 kr</strong></li>
+          </ul>
+        </section>
+
+        <section class="sidebar-card" aria-labelledby="heading-contact">
+          <h2 id="heading-contact" class="heading-with-icon">
+            <svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            Frågor om ansökan?
+          </h2>
+          <p>Kontakta våra handläggare om du behöver hjälp med din ansökan eller har frågor om beslut.</p>
+          <p>
+            Handläggare (vardagar 08–16):<br>
+            <a href="tel:010987654"><strong>010-98 76 54</strong></a><br>
+            E-post: <a href="mailto:fardtjanst@kommun.se">fardtjanst@kommun.se</a>
+          </p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Sidfot -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <h2 class="footer-heading">Färdtjänstportalen</h2>
+        <p>En tillgänglig e-tjänst utformad enligt WCAG 2.1 nivå AA och lagen om digital offentlig service.</p>
+      </div>
+      <div>
+        <h2 class="footer-heading">Viktiga länkar</h2>
+        <ul class="footer-links">
+          <li><a href="index.html">Boka och hantera resa</a></li>
+          <li><a href="om-fardtjanst.html" aria-current="page">Om färdtjänst och ansökan</a></li>
+          <li><a href="tillganglighet.html">Tillgänglighetsredogörelse</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
