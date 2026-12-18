@@ -319,7 +319,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 manageFeedback.textContent = "Din resa till " + currentTo + " den " + currentDate + " har avbokats.";
                 tabManage.focus();
             });
-
+ 
             // Lägg in det färdiga reskortet i listan under "Mina bokade resor"
             tripsList.appendChild(tripCard);
 
