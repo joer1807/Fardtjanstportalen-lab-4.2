@@ -114,21 +114,51 @@
                 </div>
               </div>
 
-              <fieldset class="form-fieldset">
-                <legend>Hjälpmedel och sällskap under resan</legend>
-                <div class="checkbox-item">
-                  <input type="checkbox" id="aid-rollator" name="aids" value="Rollator">
-                  <label for="aid-rollator">Jag tar med rollator</label>
-                </div>
-                <div class="checkbox-item">
-                  <input type="checkbox" id="aid-wheelchair" name="aids" value="Rullstol">
-                  <label for="aid-wheelchair">Jag reser i rullstol (kräver specialfordon)</label>
-                </div>
-                <div class="checkbox-item">
-                  <input type="checkbox" id="companion" name="aids" value="Medresenär">
-                  <label for="companion">Jag tar med en medresenär (+45 kr)</label>
-                </div>
-              </fieldset>
+              <!-- Hjälpmedel som kräver plats eller specialfordon -->
+<fieldset class="form-fieldset">
+  <legend>Hjälpmedel under resan</legend>
+  <div class="checkbox-item">
+    <input type="checkbox" id="aid-rollator" name="aids" value="Rollator">
+    <label for="aid-rollator">Rollator</label>
+  </div>
+  <div class="checkbox-item">
+    <input type="checkbox" id="aid-wheelchair" name="aids" value="Manuell rullstol">
+    <label for="aid-wheelchair">Manuell rullstol</label>
+  </div>
+  <div class="checkbox-item">
+    <input type="checkbox" id="aid-electric-wheelchair" name="aids" value="Elrullstol (specialfordon)">
+    <label for="aid-electric-wheelchair">Elrullstol (kräver rullstolstaxi med ramp)</label>
+  </div>
+  <div class="checkbox-item">
+    <input type="checkbox" id="aid-guidedog" name="aids" value="Ledarhund / assistanshund">
+    <label for="aid-guidedog">Ledarhund eller assistanshund</label>
+  </div>
+</fieldset>
+
+<!--Sällskap (skiljer på kostnadsfri ledsagare och betalande medresenär) -->
+<fieldset class="form-fieldset">
+  <legend>Ledsagare och medresenärer</legend>
+  <div class="checkbox-item">
+    <input type="checkbox" id="escort" name="companions" value="Beviljad ledsagare (0 kr)">
+    <label for="escort">Jag reser med beviljad ledsagare (0 kr)</label>
+  </div>
+
+  <!-- Rullgardinslista för att kunna välja 0, 1 eller 2 medresenärer -->
+  <div class="form-group">
+    <label for="companion-count">Antal medresenärer (45 kr/person)</label>
+    <select id="companion-count" name="companion-count">
+      <option value="0">Inga medresenärer</option>
+      <option value="1">1 medresenär (+45 kr)</option>
+      <option value="2">2 medresenärer (+90 kr)</option>
+    </select>
+  </div>
+</fieldset>
+
+<!-- Valfritt textfält för portkod, entré eller annan info till föraren -->
+<div class="form-group">
+  <label for="driver-note">Meddelande till föraren (valfritt)</label>
+  <input type="text" id="driver-note" name="driver-note" placeholder="Exempel: Portkod 1234 eller ingång från baksidan">
+</div>
 
               <!-- Val för återkommande resa (öppnar panelen nedan när man klickar) -->
               <div class="checkbox-item">
