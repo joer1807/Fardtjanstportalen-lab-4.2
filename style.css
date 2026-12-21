@@ -167,11 +167,14 @@ li {
   background-color: rgba(255, 255, 255, 0.2);
 }
 
-/* Den här byter färg på knappen när man klickar på den */
-.btn-easy-read[aria-pressed="true"] {
-  background-color: #ffffff;
-  color: var(--color-primary);
+/* Den här byter färg på knappen till gul när man klickar på den */
+.btn-easy-read[aria-pressed="true"],   /*den här talar om för skärmläsaren att knappen är nedtryckt */
+.btn-easy-read[aria-pressed="true"]:hover {
+  background-color: #facc15;       /*  gul */
+  color: var(--color-primary-dark); /* Mörkblå text */
+  border-color: #facc15;
 }
+
 
 /* 4. HERO, RUBRIKHIEARKI & KNAPPAR */
 .hero {
@@ -579,10 +582,11 @@ justify-content: space-between;
 flex: 1;
 }
 }
-/* 9. LÄTTLÄST LÄGE (Skalar upp allt på hela sidan) /
+/* 9. LÄTTLÄST LÄGE (Skalar upp allt på hela sidan) */
 html:has(body.easy-read) {
-font-size: 120%; / Konsekvent förstoring på alla skärmstorlekar */
+  font-size: 120%; /* Konsekvent förstoring på alla skärmstorlekar */
 }
+
 body.easy-read {
 line-height: 1.9;
 letter-spacing: 0.02em;
